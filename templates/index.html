@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru" data-skin="vk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>УУНИТ.Scroll</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+[data-skin=vk]{color-scheme:light;--bg:#edeef0;--card:#fff;--tx:#141414;--mut:#6d7885;--ac:#0077ff;--ac2:#5aa9ff;--on:#fff;--bd:#e3e4e8;--hv:#f2f3f5;--hd:#fff;--hdtx:#141414;--rad:10px;--ft:'Segoe UI',system-ui,'Helvetica Neue',Arial,sans-serif}
+[data-skin=dark]{color-scheme:dark;--bg:#151516;--card:#222224;--tx:#e4e6ea;--mut:#8b8f96;--ac:#6d9bd6;--ac2:#3d5f8f;--on:#101114;--bd:#343437;--hv:#2c2c2f;--hd:#222224;--hdtx:#e4e6ea;--rad:10px;--ft:'Segoe UI',system-ui,'Helvetica Neue',Arial,sans-serif}
+[data-skin=sunset]{color-scheme:light;--bg:#fff1e8;--card:#fffaf6;--tx:#3a1f1a;--mut:#9a6f62;--ac:#e8472b;--ac2:#ffa24c;--on:#fff;--bd:#f5d9c9;--hv:#ffeadc;--hd:linear-gradient(90deg,#e8472b,#ff8a3d);--hdtx:#fff;--rad:20px;--ft:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
+[data-skin=ocean]{color-scheme:dark;--bg:#0a1826;--card:#10283d;--tx:#dbe9f5;--mut:#7f9bb3;--ac:#3fb6d9;--ac2:#1d6fa5;--on:#04202e;--bd:#1d3b56;--hv:#183450;--hd:#0d2236;--hdtx:#dbe9f5;--rad:12px;--ft:'Segoe UI',system-ui,Arial,sans-serif}
+[data-skin=forest]{color-scheme:light;--bg:#e7eee5;--card:#fff;--tx:#1b2b20;--mut:#667a6c;--ac:#2f7d4f;--ac2:#9cc47a;--on:#fff;--bd:#d3e0d2;--hv:#eef4ec;--hd:#2f7d4f;--hdtx:#fff;--rad:8px;--ft:'Segoe UI',system-ui,Arial,sans-serif}
+[data-skin=lavender]{color-scheme:light;--bg:#efeafb;--card:#fff;--tx:#241a3d;--mut:#7a6fa0;--ac:#6d45e0;--ac2:#c28bff;--on:#fff;--bd:#e0d7f5;--hv:#f4f0fd;--hd:linear-gradient(90deg,#6d45e0,#9b6cf0);--hdtx:#fff;--rad:14px;--ft:'Trebuchet MS','Segoe UI',system-ui,sans-serif}
+[data-skin=mono]{color-scheme:light;--bg:#f1f1f1;--card:#fff;--tx:#111;--mut:#777;--ac:#111;--ac2:#8a8a8a;--on:#fff;--bd:#d9d9d9;--hv:#f0f0f0;--hd:#fff;--hdtx:#111;--rad:0px;--ft:Arial,Helvetica,sans-serif}
+[data-skin=rose]{color-scheme:light;--bg:#fcebf0;--card:#fff;--tx:#3b1a26;--mut:#a06b7c;--ac:#d6336c;--ac2:#ff8fab;--on:#fff;--bd:#f6d5df;--hv:#fff0f4;--hd:#d6336c;--hdtx:#fff;--rad:16px;--ft:'Segoe UI',system-ui,Arial,sans-serif}
+[data-skin=amoled]{color-scheme:dark;--bg:#000;--card:#0f0f10;--tx:#ececec;--mut:#808080;--ac:#00c2a8;--ac2:#0a6cff;--on:#00130f;--bd:#242426;--hv:#1a1a1c;--hd:#000;--hdtx:#ececec;--rad:12px;--ft:'Segoe UI',system-ui,Arial,sans-serif}
+[data-skin=retro]{color-scheme:dark;--bg:#070b07;--card:#0f180f;--tx:#b8f5b8;--mut:#5f8f5f;--ac:#39ff7a;--ac2:#0f7a3a;--on:#04110a;--bd:#1f3a1f;--hv:#162616;--hd:#0c150c;--hdtx:#7dff9f;--rad:0px;--ft:'Courier New',Courier,monospace}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 var(--ft);transition:background .2s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--hd)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hd);color:var(--hdtx);border-bottom:1px solid var(--bd)}
+.hd{max-width:1180px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;white-space:nowrap}
+.logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:var(--rad);background:var(--ac);color:var(--on);font-style:normal;font-size:13px;flex:none}
+[data-skin=sunset] .logo i,[data-skin=forest] .logo i,[data-skin=lavender] .logo i,[data-skin=rose] .logo i{background:#fff;color:var(--ac)}
+.sp{flex:1}
+.ib{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px}
+.ib:hover{background:#8883}
+.pop{position:absolute;right:14px;top:56px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:var(--rad);padding:10px;min-width:210px;box-shadow:0 6px 24px #0003;display:none;max-height:75vh;overflow-y:auto}
+.pop.on{display:block}
+.pop h4{margin:2px 4px 8px;font-size:13px;color:var(--mut);font-weight:600}
+.sk{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border-radius:8px;text-align:left}
+.sk:hover,.sk.on{background:var(--hv)}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid var(--bd)}
+.sk.on::after{content:"✓";margin-left:auto;color:var(--ac)}
+main{max-width:1180px;margin:0 auto;padding:14px;display:grid;grid-template-columns:210px minmax(0,1fr) 290px;gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--rad);padding:14px}
+nav.side{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));padding:8px}
+nav.side button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:calc(var(--rad) - 2px);text-align:left}
+nav.side button:hover{background:var(--hv)}
+nav.side button.on{background:var(--hv);color:var(--ac);font-weight:600}
+nav.side em{margin-left:auto;font-style:normal;font-size:12px;background:var(--ac);color:var(--on);border-radius:10px;padding:0 7px}
+.col{display:grid;gap:14px;min-width:0}
+.cmp textarea{width:100%;min-height:64px;resize:vertical;border:0;background:var(--hv);border-radius:var(--rad);padding:10px 12px;color:var(--tx)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.btn{padding:8px 16px;border-radius:calc(var(--rad) - 2px);background:var(--ac);color:var(--on);font-weight:600}
+.btn:hover{filter:brightness(1.08)}
+.btn.g{background:var(--hv);color:var(--tx)}
+.btn.s{padding:4px 12px;font-size:13px}
+.btn.danger{background:#e64646}
+.btn.danger:hover{background:#d63636}
+.post .top{display:flex;gap:10px;align-items:center}
+.post .nm{font-weight:600}
+.post .tm{font-size:13px;color:var(--mut)}
+.post p{margin:10px 0}
+.rx{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.rx button{padding:4px 11px;border-radius:16px;background:var(--hv);font-size:14px}
+.badge{font-size:12px;padding:1px 9px;border-radius:10px;background:#f5a62333;color:#b87400}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:#222;color:#fff;padding:10px 18px;border-radius:20px;opacity:0;transition:.25s;z-index:40;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mod-status{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);margin-left:8px}
+.mod-status .dot{width:8px;height:8px;border-radius:50%;background:#ccc}
+.mod-status .dot.active{background:#4caf50}
+.media-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
+.media-item{aspect-ratio:1;border-radius:var(--rad);background:var(--hv);display:grid;place-items:center;position:relative;overflow:hidden;cursor:pointer;transition:transform .2s}
+.media-item:hover{transform:scale(1.02)}
+.media-item img,.media-item video{width:100%;height:100%;object-fit:cover}
+.media-item .remove{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:#e64646;color:#fff;display:grid;place-items:center;font-size:16px;cursor:pointer;z-index:1}
+.src{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer;border-radius:8px;transition:background .2s}
+.src:hover{background:var(--hv)}
+.src.active{background:var(--hv);font-weight:600}
+.src div{flex:1;min-width:0}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;flex:none}
+.i{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
+.ib .i{width:21px;height:21px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:100;justify-content:center;align-items:center;padding:20px}
+.modal.on{display:flex}
+.modal-content{position:relative;max-width:90vw;max-height:90vh}
+.modal-content img,.modal-content video{max-width:90vw;max-height:90vh;border-radius:var(--rad);display:block}
+.modal-close{position:fixed;top:20px;right:20px;width:40px;height:40px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:24px;cursor:pointer;z-index:101}
+.edit-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:100;justify-content:center;align-items:center;padding:20px}
+.edit-modal.on{display:flex}
+.edit-modal-content{background:var(--card);border-radius:var(--rad);padding:20px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto}
+.edit-modal-content h3{margin-top:0}
+@media(max-width:1020px){main{grid-template-columns:190px minmax(0,1fr)}aside.right{display:none}}
+@media(max-width:720px){main{grid-template-columns:1fr;padding:10px}nav.side{position:static;display:flex;overflow-x:auto;padding:4px}nav.side button{width:auto;white-space:nowrap}.media-preview{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.1 0 1.6-.9 1.2-1.8-.5-1 .1-2.2 1.3-2.2H17a4 4 0 004-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+</defs></svg>
+
+<header>
+ <div class="hd">
+  <div class="logo"><i>УУ</i><b>УУНИТ.Scroll</b></div>
+  <div class="sp"></div>
+  <button class="ib" title="Оформление" id="skb" aria-label="Выбрать скин"><svg class="i"><use href="#i-palette"/></svg></button>
+  <button class="btn s" id="loginBtn">Войти</button>
+ </div>
+ <div class="pop" id="skp"><h4>Дизайн сайта</h4></div>
+</header>
+
+<main>
+ <nav class="side card" id="nav"></nav>
+ <section class="col" id="center"></section>
+ <aside class="right col">
+  <div class="card" id="srcs"><h3>Источники</h3></div>
+ </aside>
+</main>
+
+<div class="modal" id="mediaModal">
+ <div class="modal-close" id="modalClose">×</div>
+ <div class="modal-content" id="modalContent"></div>
+</div>
+
+<div class="edit-modal" id="editModal">
+ <div class="edit-modal-content" id="editModalContent"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sw=(a,b)=>`linear-gradient(135deg,${a} 50%,${b} 50%)`;
+const SKINS=[['vk','Классика',sw('#fff','#0077ff')],['dark','Ночь',sw('#222224','#6d9bd6')],['sunset','Закат',sw('#e8472b','#ffa24c')],['ocean','Океан',sw('#10283d','#3fb6d9')],['forest','Лес',sw('#2f7d4f','#9cc47a')],['lavender','Сирень',sw('#6d45e0','#c28bff')],['rose','Роза',sw('#d6336c','#ff8fab')],['mono','Графит',sw('#fff','#111')],['amoled','AMOLED',sw('#000','#00c2a8')],['retro','Терминал',sw('#0f180f','#39ff7a')]];
+const ini=n=>n==='Вы'?'АС':n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+
+let currentUser = null;
+let posts = [];
+let pendingPosts = [];
+let groups = [];
+let uploadedMedia = [];
+let view = 'feed';
+let selectedSource = null;
+let editingPost = null;
+let editingMedia = [];
+
+function skin(n){
+ document.documentElement.dataset.skin=n;
+ try{localStorage.setItem('uunit-skin',n)}catch(e){}
+ $('#skp').querySelectorAll('.sk').forEach(b=>b.classList.toggle('on',b.dataset.s===n));
+}
+$('#skp').insertAdjacentHTML('beforeend',SKINS.map(s=>`<button class="sk" data-s="${s[0]}"><span class="sw" style="background:${s[2]}"></span>${s[1]}</button>`).join(''));
+$('#skp').onclick=e=>{const b=e.target.closest('[data-s]');if(b)skin(b.dataset.s)};
+let st=null;try{st=localStorage.getItem('uunit-skin')}catch(e){}
+skin(SKINS.some(s=>s[0]===st)?st:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'vk'));
+
+function pop(id){const p=$(id),o=p.classList.contains('on');document.querySelectorAll('.pop').forEach(x=>x.classList.remove('on'));if(!o)p.classList.add('on')}
+$('#skb').onclick=e=>{e.stopPropagation();pop('#skp')};
+document.addEventListener('click',e=>{if(!e.target.closest('.pop'))document.querySelectorAll('.pop').forEach(x=>x.classList.remove('on'))});
+
+function toast(t){
+ const e=$('#toast'); e.textContent=t; e.classList.add('on');
+ clearTimeout(toast.h); toast.h=setTimeout(()=>e.classList.remove('on'),2200);
+}
+
+function openModal(mediaId){
+ const ext = mediaId.split('.').pop().toLowerCase();
+ const isVideo = ['mp4', 'webm', 'mov'].includes(ext);
+ const content = isVideo 
+  ? `<video controls autoplay src="/api/media/${mediaId}"></video>`
+  : `<img src="/api/media/${mediaId}">`;
+ $('#modalContent').innerHTML = content;
+ $('#mediaModal').classList.add('on');
+}
+
+function closeModal(){
+ $('#mediaModal').classList.remove('on');
+ $('#modalContent').innerHTML = '';
+}
+
+$('#modalClose').onclick = closeModal;
+$('#mediaModal').onclick = e => { if(e.target === $('#mediaModal')) closeModal(); };
+document.addEventListener('keydown', e => { 
+ if(e.key === 'Escape') {
+  closeModal();
+  closeEditModal();
+ }
+});
+
+function openEditModal(post){
+ editingPost = post;
+ editingMedia = [...post.media];
+ 
+ let mediaHtml = '';
+ if (editingMedia.length > 0) {
+  mediaHtml = '<div class="media-preview">';
+  editingMedia.forEach((m, i) => {
+   const ext = m.split('.').pop().toLowerCase();
+   const isVideo = ['mp4', 'webm', 'mov'].includes(ext);
+   if (isVideo) {
+    mediaHtml += `<div class="media-item"><video src="/api/media/${m}"></video><span class="remove" data-remove-media="${i}">×</span></div>`;
+   } else {
+    mediaHtml += `<div class="media-item"><img src="/api/media/${m}"><span class="remove" data-remove-media="${i}">×</span></div>`;
+   }
+  });
+  mediaHtml += '</div>';
+ }
+ 
+ $('#editModalContent').innerHTML = `
+  <h3>Редактировать пост</h3>
+  <textarea id="editText" maxlength="2000" style="width:100%;min-height:100px;resize:vertical;border:1px solid var(--bd);border-radius:var(--rad);padding:10px;background:var(--hv);color:var(--tx)">${esc(post.text)}</textarea>
+  <div style="font-size:12px;color:var(--mut);margin-top:4px"><span id="editCharCount">${post.text.length}</span>/500</div>
+  ${mediaHtml}
+  <div class="row">
+   <input type="file" id="editMediaInput" multiple accept="image/*,video/*" style="display:none">
+   <button class="btn g s" id="editAddMediaBtn">+ Добавить медиа</button>
+   <span style="flex:1"></span>
+   <button class="btn g s" id="editCancelBtn">Отмена</button>
+   <button class="btn" id="editSaveBtn">Сохранить</button>
+  </div>
+ `;
+ 
+ $('#editModal').classList.add('on');
+ 
+ $('#editText').oninput = () => {
+  $('#editCharCount').textContent = $('#editText').value.length;
+ };
+ 
+ $('#editAddMediaBtn').onclick = () => $('#editMediaInput').click();
+ 
+ $('#editMediaInput').onchange = async (e) => {
+  const files = Array.from(e.target.files);
+  if (editingMedia.length + files.length > 10) {
+   toast('Максимум 10 файлов');
+   return;
+  }
+  
+  for (const file of files) {
+   if (file.size > 10 * 1024 * 1024) {
+    toast(`${file.name} > 10 МБ`);
+    continue;
+   }
+   const fd = new FormData();
+   fd.append('file', file);
+   try {
+    const res = await fetch('/api/upload_media', {method: 'POST', body: fd});
+    const data = await res.json();
+    if (data.success) {
+     editingMedia.push(data.media_id);
+     openEditModal({...editingPost, media: editingMedia});
+    }
+   } catch(err) {
+    toast('Ошибка загрузки');
+   }
+  }
+ };
+ 
+ $('#editModalContent').querySelectorAll('[data-remove-media]').forEach(btn => {
+  btn.onclick = (e) => {
+   const idx = parseInt(e.target.dataset.removeMedia);
+   editingMedia.splice(idx, 1);
+   openEditModal({...editingPost, media: editingMedia});
+  };
+ });
+ 
+ $('#editCancelBtn').onclick = closeEditModal;
+ 
+ $('#editSaveBtn').onclick = async () => {
+  const text = $('#editText').value.trim();
+  if (!text) {
+   toast('Текст не может быть пустым');
+   return;
+  }
+  if (text.length > 2000) {
+   toast('Текст не должен превышать 2000 символов');
+   return;
+  }
+  
+  const res = await fetch(`/api/edit_post/${editingPost.id}`, {
+   method: 'PUT',
+   headers: {'Content-Type': 'application/json'},
+   body: JSON.stringify({text, media: editingMedia})
+  });
+  const data = await res.json();
+  
+  if (data.success) {
+   toast('Пост обновлен');
+   closeEditModal();
+   if (view === 'mod') {
+    await loadPendingPosts();
+   } else {
+    await loadPosts();
+   }
+   render();
+  } else {
+   toast(data.error || 'Ошибка сохранения');
+  }
+ };
+}
+
+function closeEditModal(){
+ $('#editModal').classList.remove('on');
+ editingPost = null;
+ editingMedia = [];
+}
+
+$('#editModal').onclick = e => { if(e.target === $('#editModal')) closeEditModal(); };
+
+async function checkAuth() {
+ try {
+  const res = await fetch('/api/user_info');
+  if (res.ok) {
+   currentUser = await res.json();
+   $('#loginBtn').textContent = currentUser.name + (currentUser.role === 'moderator' ? ' (Модер)' : '');
+   $('#loginBtn').onclick = async () => {
+    await fetch('/api/logout', {method: 'POST'});
+    window.location.reload();
+   };
+  } else {
+   currentUser = null;
+   $('#loginBtn').textContent = 'Войти';
+   $('#loginBtn').onclick = () => window.location.href = '/login';
+  }
+ } catch(e) { currentUser = null; }
+}
+
+async function loadPosts() {
+ const res = await fetch('/api/posts');
+ posts = await res.json();
+}
+
+async function loadPendingPosts() {
+ if (!currentUser || currentUser.role !== 'moderator') return;
+ const res = await fetch('/api/pending_posts');
+ pendingPosts = await res.json();
+}
+
+async function loadGroups() {
+ const res = await fetch('/api/groups');
+ groups = await res.json();
+}
+
+function formatTime(unixTime) {
+ const date = new Date(unixTime * 1000);
+ const diff = Date.now() - date;
+ if (diff < 60000) return 'только что';
+ if (diff < 3600000) return `${Math.floor(diff/60000)} мин назад`;
+ if (diff < 86400000) return `${Math.floor(diff/3600000)} ч назад`;
+ return date.toLocaleDateString('ru-RU', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+}
+
+function renderNav() {
+ const isMod = currentUser && currentUser.role === 'moderator';
+ const count = pendingPosts.length;
+ let nav = [['feed', 'Новости']];
+ if (isMod) nav.push(['mod', `Модерация${count ? `<em>${count}</em>` : ''}`]);
+ 
+ $('#nav').innerHTML = nav.map(n => {
+  const on = (n[0] === 'feed' && view === 'feed') || (n[0] === 'mod' && view === 'mod');
+  return `<button class="${on?'on':''}" data-view="${n[0]}">${n[1]}</button>`;
+ }).join('');
+}
+
+function renderPost(p, isPending = false) {
+ const g = groups.find(x => x.name === p.group_name) || {avatar: '#666'};
+ const statusDots = isPending ? `
+  <span class="mod-status">
+   <span class="dot ${p.status[0]==='1'?'active':''}"></span>
+   <span class="dot ${p.status[1]==='1'?'active':''}"></span>
+   <span class="dot ${p.status[2]==='1'?'active':''}"></span>
+   <span style="margin-left:4px">${p.approved_count}/3</span>
+  </span>
+ ` : '';
+ 
+ const isMod = currentUser && currentUser.role === 'moderator';
+ let actions = '';
+ 
+ if (isPending) {
+  actions = `
+   <div class="rx">
+    ${isMod ? `<button class="btn g s" data-edit="${p.id}">Редактировать</button>` : ''}
+    <button class="btn s" data-ap="${p.id}">Одобрить</button>
+    ${isMod ? `<button class="btn danger s" data-delete="${p.id}">Удалить</button>` : ''}
+   </div>
+  `;
+ } else if (isMod) {
+  actions = `
+   <div class="rx">
+    <button class="btn g s" data-edit="${p.id}">Редактировать</button>
+    <button class="btn danger s" data-delete="${p.id}">Удалить</button>
+   </div>
+  `;
+ }
+ 
+ let validMedia = (p.media || []).filter(m => m && m.trim().length > 0);
+ 
+ let mediaHtml = '';
+ if (validMedia.length > 0) {
+  mediaHtml = '<div class="media-preview">';
+  validMedia.forEach(m => {
+   const ext = m.split('.').pop().toLowerCase();
+   const isVideo = ['mp4', 'webm', 'mov'].includes(ext);
+   if (isVideo) {
+    mediaHtml += `<div class="media-item" data-media="${esc(m)}"><video src="/api/media/${esc(m)}" loading="lazy" onerror="this.parentElement.style.display='none'"></video></div>`;
+   } else {
+    mediaHtml += `<div class="media-item" data-media="${esc(m)}"><img src="/api/media/${esc(m)}" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`;
+   }
+  });
+  mediaHtml += '</div>';
+ }
+ 
+ return `
+  <article class="card post">
+   <div class="top">
+    <span class="av" style="background:${g.avatar}">${ini(p.group_name)}</span>
+    <div style="flex:1;min-width:0">
+     <div class="nm">${esc(p.group_name)} ${isPending ? '<span class="badge">на проверке</span>' : ''} ${statusDots}</div>
+     <div class="tm">${formatTime(p.time || p.created_time)}</div>
+    </div>
+   </div>
+   <p>${esc(p.text)}</p>
+   ${mediaHtml}
+   ${actions}
+  </article>
+ `;
+}
+
+function render() {
+ renderNav();
+ let h = '';
+ 
+ if (view === 'feed') {
+  const groupOpts = groups.map(g => `<option value="${esc(g.name)}">${esc(g.name)}</option>`).join('');
+  
+  if (selectedSource) {
+   h += `<div class="card"><h3>Фильтр: ${esc(selectedSource)}</h3><button class="btn g s" id="clearFilter">Показать все</button></div>`;
+  }
+  
+  h += `
+   <div class="card cmp">
+    <textarea id="nt" placeholder="Что произошло? Предложите новость (макс. 2000 символов)" maxlength="2000"></textarea>
+    <div style="font-size:12px;color:var(--mut);margin-top:4px"><span id="charCount">0</span>/500</div>
+    <div class="media-preview" id="mediaPreview"></div>
+    <div class="row">
+     <input type="file" id="mediaInput" multiple accept="image/*,video/*" style="display:none">
+     <button class="btn g s" id="addMediaBtn">+ Медиа (макс. 10, до 10МБ)</button>
+     <select id="groupName" style="padding:5px 8px;border-radius:8px;border:1px solid var(--bd)"><option value="">Группа</option>${groupOpts}</select>
+     <span style="flex:1"></span>
+     <button class="btn" id="sendBtn">На модерацию</button>
+    </div>
+   </div>
+  `;
+  
+  let filteredPosts = posts;
+  if (selectedSource) {
+   filteredPosts = posts.filter(p => p.group_name === selectedSource);
+  }
+  
+  h += filteredPosts.length ? filteredPosts.map(p => renderPost(p, false)).join('') : '<div class="card empty">Новостей пока нет</div>';
+  
+ } else if (view === 'mod') {
+  h = `<div class="card"><h3>Предмодерация</h3><span style="color:var(--mut);font-size:13px">Требуется 3 одобрения для публикации</span></div>`;
+  h += pendingPosts.length ? pendingPosts.map(p => renderPost(p, true)).join('') : '<div class="card empty">Очередь пуста</div>';
+ }
+ 
+ $('#center').innerHTML = h;
+ 
+ let srcHtml = `
+  <div class="src ${!selectedSource ? 'active' : ''}" data-source="">
+   <span class="av" style="background:#666;width:30px;height:30px;font-size:11px">ВС</span>
+   <div>Все источники</div>
+  </div>
+ `;
+ srcHtml += groups.map(g => `
+  <div class="src ${selectedSource === g.name ? 'active' : ''}" data-source="${esc(g.name)}">
+   <span class="av" style="background:${g.avatar};width:30px;height:30px;font-size:11px">${ini(g.name)}</span>
+   <div>${esc(g.name)}</div>
+  </div>
+ `).join('');
+ $('#srcs').innerHTML = '<h3>Источники</h3>' + srcHtml;
+
+ const clearBtn = $('#clearFilter');
+ if (clearBtn) {
+  clearBtn.onclick = () => {
+   selectedSource = null;
+   render();
+  };
+ }
+
+ if (view === 'feed') {
+  const ta = $('#nt');
+  if (ta) ta.oninput = () => $('#charCount').textContent = ta.value.length;
+  
+  const addBtn = $('#addMediaBtn');
+  if (addBtn) addBtn.onclick = () => $('#mediaInput').click();
+  
+  const mIn = $('#mediaInput');
+  if (mIn) {
+   mIn.onchange = async (e) => {
+    const files = Array.from(e.target.files);
+    if (uploadedMedia.length + files.length > 10) { toast('Максимум 10 файлов'); return; }
+    
+    for (const file of files) {
+     if (file.size > 10 * 1024 * 1024) { toast(`${file.name} > 10 МБ`); continue; }
+     const fd = new FormData(); fd.append('file', file);
+     try {
+      const res = await fetch('/api/upload_media', {method: 'POST', body: fd});
+      const data = await res.json();
+      if (data.success) { uploadedMedia.push({id: data.media_id, name: file.name}); renderMediaPreview(); }
+     } catch(err) { toast('Ошибка загрузки'); }
+    }
+   };
+  }
+  
+  const sendBtn = $('#sendBtn');
+  if (sendBtn) {
+   sendBtn.onclick = async () => {
+    const text = $('#nt').value.trim();
+    const groupName = $('#groupName').value;
+    if (!text) { toast('Введите текст'); return; }
+    if (text.length > 2000) { toast('Превышен лимит 2000 символов'); return; }
+    if (!groupName) { toast('Выберите группу'); return; }
+    
+    const res = await fetch('/api/create_post', {
+     method: 'POST', headers: {'Content-Type': 'application/json'},
+     body: JSON.stringify({text, group_name: groupName, media: uploadedMedia.map(m => m.id)})
+    });
+    const data = await res.json();
+    if (data.success) {
+     toast('Отправлено на модерацию');
+     $('#nt').value = ''; $('#charCount').textContent = '0';
+     uploadedMedia = []; renderMediaPreview();
+    } else { toast(data.error); }
+   };
+  }
+ }
+}
+
+function renderMediaPreview() {
+ const prev = $('#mediaPreview');
+ if (!prev) return;
+ prev.innerHTML = uploadedMedia.map((m, i) => `
+  <div class="media-item">${esc(m.name)}<span class="remove" data-remove="${i}">×</span></div>
+ `).join('');
+ prev.querySelectorAll('.remove').forEach(btn => {
+  btn.onclick = (e) => { uploadedMedia.splice(parseInt(e.target.dataset.remove), 1); renderMediaPreview(); };
+ });
+}
+
+document.addEventListener('click', async (e) => {
+ const btn = e.target.closest('button');
+ if (!btn) return;
+ const d = btn.dataset;
+ 
+ if (d.view) { view = d.view; render(); return; }
+ 
+ if (d.ap) {
+  const res = await fetch(`/api/approve_post/${d.ap}`, {method: 'POST'});
+  const data = await res.json();
+  if (data.success) {
+   toast(data.message);
+   await loadPendingPosts();
+   if (data.published) await loadPosts();
+   render();
+  }
+  return;
+ }
+ 
+ if (d.rj) {
+  const res = await fetch(`/api/reject_post/${d.rj}`, {method: 'POST'});
+  const data = await res.json();
+  if (data.success) { toast(data.message); await loadPendingPosts(); render(); }
+  return;
+ }
+ 
+ if (d.edit) {
+  const postId = parseInt(d.edit);
+  const post = pendingPosts.find(p => p.id === postId) || posts.find(p => p.id === postId);
+  if (post) {
+   openEditModal(post);
+  }
+  return;
+ }
+ 
+ if (d.delete) {
+  if (!confirm('Вы уверены, что хотите удалить этот пост?')) return;
+  
+  const res = await fetch(`/api/delete_post/${d.delete}`, {method: 'DELETE'});
+  const data = await res.json();
+  if (data.success) {
+   toast(data.message);
+   if (view === 'mod') {
+    await loadPendingPosts();
+   } else {
+    await loadPosts();
+   }
+   render();
+  } else {
+   toast(data.error || 'Ошибка удаления');
+  }
+  return;
+ }
+});
+
+document.addEventListener('click', (e) => {
+ const src = e.target.closest('.src');
+ if (src && src.dataset.source !== undefined) {
+  const source = src.dataset.source;
+  selectedSource = source || null;
+  render();
+  return;
+ }
+ 
+ const mediaItem = e.target.closest('.media-item[data-media]');
+ if (mediaItem) {
+  openModal(mediaItem.dataset.media);
+ }
+});
+
+async function init() {
+ await checkAuth();
+ await loadGroups();
+ await loadPosts();
+ await loadPendingPosts();
+ render();
+}
+init();
+</script>
+</body>
+</html>
